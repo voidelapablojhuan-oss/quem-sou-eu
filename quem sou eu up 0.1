@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Quem Sou Eu? - Charades Up</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%);
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --success: #10b981;
+      --danger: #ef4444;
+      --accent: #f59e0b;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .screen {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .screen.active {
+      display: flex;
+    }
+    #screen-home {
+      overflow-y: auto;
+      justify-content: flex-start;
+      padding: 30px 20px;
+      background: #0f172a;
+    }
+    .home-header {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .logo-title {
+      font-size: 1.8rem;
+      font-weight: 950;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero-banner {
+      width: 100%;
+      max-width: 800px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      border-radius: 24px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      border: 2px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .hero-banner:hover {
+      transform: scale(1.01);
+    }
+    .hero-banner-preview {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 15px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .hero-banner-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .hero-banner-desc {
+      font-size: 1rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .section-title-wrapper {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 800px;
+      margin-bottom: 30px;
+    }
+    .theme-card {
+      background: #1e293b;
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s, background 0.2s;
+      border: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+    }
+    .theme-card:hover {
+      transform: translateY(-5px);
+      background: #334155;
+    }
+    .theme-icon {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+    }
+    .theme-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+    /* Ecrã de Preparação */
+    #screen-prep {
+      background: rgba(15, 23, 42, 0.95);
+      color: white;
+      text-align: center;
+      overflow-y: auto;
+    }
+    .prep-title {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+    .prep-section-label {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .players-options, .time-options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 25px;
+      justify-content: center;
+    }
+    .option-btn {
+      background: #334155;
+      border: 3px solid transparent;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-btn.selected {
+      background: var(--accent);
+      border-color: white;
+      transform: scale(1.05);
+    }
+    .btn-start-game {
+      background: var(--success);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+      padding: 14px 45px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+    }
+    /* Ecrã de Jogo */
+    #screen-game {
+      background: #0f172a;
+      flex-direction: row;
+      padding: 0;
+    }
+    .touch-zone {
+      flex: 1;
+      height: 100%;
+      cursor: pointer;
+      background: transparent;
+      z-index: 10;
+    }
+    .touch-zone.left:active {
+      background: rgba(239, 68, 68, 0.15);
+    }
+    .touch-zone.right:active {
+      background: rgba(16, 185, 129, 0.15);
+    }
+    .game-center-content {
+      position: absolute;
+      width: 82vw;
+      height: 75vh;
+      background: white;
+      border-radius: 30px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-around;
+      padding: 30px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .game-timer-badge {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #4f46e5;
+      color: white;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .game-flag-container {
+      width: 45%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .game-flag-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .game-word {
+      width: 48%;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #1e293b;
+      text-align: center;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+    /* Ecrã de Resultados */
+    #screen-results {
+      background: white;
+      color: #1e293b;
+      padding: 30px;
+      overflow-y: auto;
+    }
+    .results-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #4f46e5;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .score-summary {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .results-list {
+      width: 100%;
+      max-width: 600px;
+      max-height: 45vh;
+      overflow-y: auto;
+      border: 2px solid #e2e8f0;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 600;
+    }
+    .result-item.correct { color: var(--success); background: #ecfdf5; }
+    .result-item.skipped { color: var(--danger); background: #fef2f2; }
+    .btn-primary {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <div id="screen-home" class="screen active">
+    <div class="home-header">
+      <div class="logo-title">🔥 Quem Sou Eu?</div>
+    </div>
+
+    <div class="hero-banner" onclick="openPrepScreen('bandeiras')">
+      <div class="hero-banner-preview">🇧🇷 🇺🇸 🇯🇵 🇫🇷 🇩🇪</div>
+      <div class="hero-banner-title">Bandeiras do Mundo (55+ Países)</div>
+      <div class="hero-banner-desc">Mais de 50 bandeiras mundiais reais e aleatórias! Descubra o país na sua testa.</div>
+    </div>
+
+    <div class="section-title-wrapper">
+      <div class="section-title">Outros Decks Disponíveis</div>
+    </div>
+
+    <div class="themes-grid" id="themes-grid"></div>
+  </div>
+
+  <!-- TELA DE PREPARAÇÃO -->
+  <div id="screen-prep" class="screen">
+    <div class="prep-title" id="prep-theme-title">Tema Selecionado</div>
+    
+    <div class="prep-section-label">Número de Jogadores:</div>
+    <div class="players-options">
+      <button class="option-btn selected" onclick="setNumPlayers(1, this)">1 Jogador</button>
+      <button class="option-btn" onclick="setNumPlayers(2, this)">Player 1 vs Player 2</button>
+    </div>
+
+    <div class="prep-section-label">Tempo da Ronda:</div>
+    <div class="time-options">
+      <button class="option-btn" onclick="setGameTime(30, this)">30 Seg</button>
+      <button class="option-btn selected" onclick="setGameTime(60, this)">60 Seg</button>
+      <button class="option-btn" onclick="setGameTime(90, this)">90 Seg</button>
+    </div>
+
+    <button class="btn-start-game" onclick="launchGame()">COMEÇAR JOGO 🚀</button>
+  </div>
+
+  <!-- TELA DE JOGO -->
+  <div id="screen-game" class="screen">
+    <div class="touch-zone left" onclick="recordAnswer('pass')"></div>
+    <div class="game-center-content">
+      <div class="game-timer-badge" id="timer-display">60s</div>
+      <div class="game-flag-container" id="current-flag-container"></div>
+      <div class="game-word" id="current-word">PALAVRA</div>
+    </div>
+    <div class="touch-zone right" onclick="recordAnswer('correct')"></div>
+  </div>
+
+  <!-- TELA DE RESULTADOS -->
+  <div id="screen-results" class="screen">
+    <div class="results-title">Fim de Jogo! 🎉</div>
+    <div class="score-summary" id="score-summary">Acertaste 0 palavras</div>
+    <div class="results-list" id="results-list"></div>
+    <button class="btn-primary" onclick="goHome()">Menu Principal</button>
+  </div>
+
+  <script>
+    const CATEGORIES = {
+      bandeiras: {
+        name: "Bandeiras do Mundo", icon: "🇧🇷", items: [
+          { name: "Brasil", code: "br", fallback: "🇧🇷" }, { name: "Portugal", code: "pt", fallback: "🇵🇹" }, { name: "Estados Unidos", code: "us", fallback: "🇺🇸" },
+          { name: "Japão", code: "jp", fallback: "🇯🇵" }, { name: "França", code: "fr", fallback: "🇫🇷" }, { name: "Alemanha", code: "de", fallback: "🇩🇪" },
+          { name: "Espanha", code: "es", fallback: "🇪🇸" }, { name: "Itália", code: "it", fallback: "🇮🇹" }, { name: "Argentina", code: "ar", fallback: "🇦🇷" },
+          { name: "Reino Unido", code: "gb", fallback: "🇬🇧" }, { name: "Canadá", code: "ca", fallback: "🇨🇦" }, { name: "Austrália", code: "au", fallback: "🇦🇺" },
+          { name: "México", code: "mx", fallback: "🇲🇽" }, { name: "Rússia", code: "ru", fallback: "🇷🇺" }, { name: "China", code: "cn", fallback: "🇨🇳" },
+          { name: "Índia", code: "in", fallback: "🇮🇳" }, { name: "Coreia do Sul", code: "kr", fallback: "🇰🇷" }, { name: "África do Sul", code: "za", fallback: "🇿🇦" },
+          { name: "Suíça", code: "ch", fallback: "🇨🇭" }, { name: "Suécia", code: "se", fallback: "🇸🇪" }, { name: "Noruega", code: "no", fallback: "🇳🇴" },
+          { name: "Dinamarca", code: "dk", fallback: "🇩🇰" }, { name: "Bélgica", code: "be", fallback: "🇧🇪" }, { name: "Holanda", code: "nl", fallback: "🇳🇱" },
+          { name: "Turquia", code: "tr", fallback: "🇹🇷" }, { name: "Grécia", code: "gr", fallback: "🇬🇷" }, { name: "Polónia", code: "pl", fallback: "🇵🇱" },
+          { name: "Ucrânia", code: "ua", fallback: "🇺🇦" }, { name: "Colômbia", code: "co", fallback: "🇨🇴" }, { name: "Chile", code: "cl", fallback: "🇨🇱" },
+          { name: "Peru", code: "pe", fallback: "🇵🇪" }, { name: "Uruguai", code: "uy", fallback: "🇺🇾" }, { name: "Venezuela", code: "ve", fallback: "🇻🇪" },
+          { name: "Cuba", code: "cu", fallback: "🇨🇺" }, { name: "Egito", code: "eg", fallback: "🇪🇬" }, { name: "Marrocos", code: "ma", fallback: "🇲🇦" },
+          { name: "Nigéria", code: "ng", fallback: "🇳🇬" }, { name: "Arábia Saudita", code: "sa", fallback: "🇸🇦" }, { name: "Emirados Árabes", code: "ae", fallback: "🇦🇪" },
+          { name: "Israel", code: "il", fallback: "🇮🇱" }, { name: "Tailândia", code: "th", fallback: "🇹🇭" }, { name: "Vietname", code: "vn", fallback: "🇻🇳" },
+          { name: "Indonésia", code: "id", fallback: "🇮🇩" }, { name: "Filipinas", code: "ph", fallback: "🇵🇭" }, { name: "Nova Zelândia", code: "nz", fallback: "🇳🇿" },
+          { name: "Irlanda", code: "ie", fallback: "🇮🇪" }, { name: "Áustria", code: "at", fallback: "🇦🇹" }, { name: "Hungria", code: "hu", fallback: "🇭🇺" },
+          { name: "República Checa", code: "cz", fallback: "🇨🇿" }, { name: "Roménia", code: "ro", fallback: "🇷🇴" }, { name: "Croácia", code: "hr", fallback: "🇭🇷" },
+          { name: "Sérvia", code: "rs", fallback: "🇷🇸" }, { name: "Islândia", code: "is", fallback: "🇮🇸" }
+        ]
+      },
+      animais: {
+        name: "Reino Animal", icon: "🦁", items: [
+          { name: "Cachorro", fallback: "🐶" }, { name: "Gato", fallback: "🐱" }, { name: "Leão", fallback: "🦁" },
+          { name: "Elefante", fallback: "🐘" }, { name: "Girafa", fallback: "🦒" }, { name: "Macaco", fallback: "🐵" },
+          { name: "Pinguim", fallback: "🐧" }, { name: "Tubarão", fallback: "🦈" }, { name: "Águia", fallback: "🦅" }
+        ]
+      },
+      frutas: {
+        name: "Frutas e Delicias", icon: "🍎", items: [
+          { name: "Maçã", fallback: "🍎" }, { name: "Banana", fallback: "🍌" }, { name: "Morango", fallback: "🍓" },
+          { name: "Melancia", fallback: "🍉" }, { name: "Abacaxi", fallback: "🍍" }, { name: "Uva", fallback: "🍇" }
+        ]
+      },
+      profissoes: {
+        name: "Famosos e Ícones", icon: "⭐", items: [
+          { name: "Médico", fallback: "👨‍⚕️" }, { name: "Professor", fallback: "👨‍🏫" }, { name: "Bombeiro", fallback: "🧑‍🚒" },
+          { name: "Policial", fallback: "👮‍♂️" }, { name: "Astronauta", fallback: "👨‍🚀" }, { name: "Chef", fallback: "👨‍🍳" }
+        ]
+      },
+      esportes: {
+        name: "Esportes", icon: "⚽", items: [
+          { name: "Futebol", fallback: "⚽" }, { name: "Basquete", fallback: "🏀" }, { name: "Ténis", fallback: "🎾" },
+          { name: "Natação", fallback: "🏊‍♂️" }, { name: "Voleibol", fallback: "🏐" }, { name: "Golfe", fallback: "⛳" }
+        ]
+      },
+      alimentos: {
+        name: "Comida e Delicias", icon: "🍕", items: [
+          { name: "Pizza", fallback: "🍕" }, { name: "Hambúrguer", fallback: "🍔" }, { name: "Sushi", fallback: "🍣" },
+          { name: "Batata Frita", fallback: "🍟" }, { name: "Chocolate", fallback: "🍫" }, { name: "Pipoca", fallback: "🍿" }
+        ]
+      }
+    };
+
+    let selectedCategoryKey = '';
+    let selectedTime = 60;
+    let numPlayers = 1;
+    let currentPlayer = 1;
+    let currentDeck = [];
+    let currentIndex = 0;
+    let scores = { p1: 0, p2: 0 };
+    let resultsLog = [];
+    let timerInterval = null;
+    let timeLeft = 60;
+
+    function initHome() {
+      const grid = document.getElementById('themes-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let key in CATEGORIES) {
+        if (key === 'bandeiras') continue;
+        let cat = CATEGORIES[key];
+        let card = document.createElement('button');
+        card.className = 'theme-card';
+        card.innerHTML = `<div class="theme-icon">${cat.icon}</div><div class="theme-name">${cat.name}</div>`;
+        card.onclick = () => openPrepScreen(key);
+        grid.appendChild(card);
+      }
+    }
+
+    function openPrepScreen(categoryKey) {
+      selectedCategoryKey = categoryKey;
+      document.getElementById('prep-theme-title').innerText = CATEGORIES[categoryKey].name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-prep').classList.add('active');
+    }
+
+    function setNumPlayers(n, btnElement) {
+      numPlayers = n;
+      btnElement.parentNode.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btnElement.classList.add('selected');
+    }
+
+    function setGameTime(seconds, btnElement) {
+      selectedTime = seconds;
+      btnElement.parentNode.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btnElement.classList.add('selected');
+    }
+
+    function launchGame() {
+      let items = [...CATEGORIES[selectedCategoryKey].items];
+      currentDeck = items.sort(() => Math.random() - 0.5);
+      currentIndex = 0;
+      scores = { p1: 0, p2: 0 };
+      currentPlayer = 1;
+      resultsLog = [];
+      timeLeft = selectedTime;
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-game').classList.add('active');
+
+      startTimer();
+      showNextCard();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      document.getElementById('timer-display').innerText = timeLeft + 's';
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timer-display').innerText = timeLeft + 's';
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function showNextCard() {
+      if (currentIndex >= currentDeck.length) {
+        currentDeck = [...currentDeck].sort(() => Math.random() - 0.5);
+        currentIndex = 0;
+      }
+      let obj = currentDeck[currentIndex];
+      document.getElementById('current-word').innerText = obj.name;
+      
+      const flagContainer = document.getElementById('current-flag-container');
+      if (selectedCategoryKey === 'bandeiras' && obj.code) {
+        flagContainer.innerHTML = `<img src="https://flagcdn.com/w300/${obj.code}.png" alt="${obj.name}" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.onerror=null; this.parentNode.innerHTML='<span style=\\'font-size:5rem;\\'>${obj.fallback}</span>';">`;
+      } else {
+        flagContainer.innerHTML = `<span style="font-size: 5.5rem;">${obj.fallback}</span>`;
+      }
+    }
+
+    function recordAnswer(type) {
+      let obj = currentDeck[currentIndex];
+      let word = obj.name;
+      let playerLabel = numPlayers > 1 ? `Player ${currentPlayer}` : '';
+      
+      if (type === 'correct') {
+        if (currentPlayer === 1) scores.p1++;
+        else scores.p2++;
+        resultsLog.push({ word, status: 'correct', player: playerLabel });
+      } else {
+        resultsLog.push({ word, status: 'skipped', player: playerLabel });
+      }
+      currentIndex++;
+      if (timeLeft > 0) {
+        showNextCard();
+      }
+    }
+
+    function endGame() {
+      clearInterval(timerInterval);
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-results').classList.add('active');
+
+      let summaryText = numPlayers > 1 ? 
+        `Placar Final -> Player 1: ${scores.p1} | Player 2: ${scores.p2}` : 
+        `Acertaste ${scores.p1} palavras!`;
+      
+      document.getElementById('score-summary').innerText = summaryText;
+      let listEl = document.getElementById('results-list');
+      listEl.innerHTML = '';
+      resultsLog.forEach(res => {
+        let item = document.createElement('div');
+        item.className = `result-item ${res.status}`;
+        let pTag = res.player ? `[${res.player}] ` : '';
+        item.innerHTML = `<span>${pTag}${res.word}</span> <span>${res.status === 'correct' ? '✔ Acertou' : '✖ Passou'}</span>`;
+        listEl.appendChild(item);
+      });
+    }
+
+    function goHome() {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-home').classList.add('active');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHome);
+    } else {
+      initHome();
+    }
+  </script>
+</body>
+</html>
