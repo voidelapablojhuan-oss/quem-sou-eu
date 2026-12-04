@@ -521,7 +521,7 @@
       "Ténis": "photo-1595435934249-5df7ed86e1c0",
       "Natação": "photo-1530549387789-4c1017266635",
       "Voleibol": "photo-1612872087720-bb876e2e67d1",
-      "Golfe": "photo-1535131749006-b7f58c9905c8",
+      "Golfe": "https://images.pexels.com/photos/6501725/pexels-photo-6501725.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "Pizza": "https://cdn.pixabay.com/photo/2017/12/05/20/09/pizza-3000274_1280.jpg",
       "Hambúrguer": "https://cdn.pixabay.com/photo/2024/11/05/10/00/hamburger-9175532_1280.jpg",
       "Sushi": "https://cdn.pixabay.com/photo/2014/11/26/15/21/sushi-546311_1280.jpg",
@@ -577,6 +577,11 @@
         card.className = 'theme-card';
         const cover = getRealImage(cat.items[0].name, 500, key) || getCategoryPhoto(key, cat.items[0].name, 500);
         card.innerHTML = `<div class="theme-icon"><img src="${cover}" alt="" loading="lazy"></div><div class="theme-name">${cat.name}</div>`;
+        const coverImage = card.querySelector('img');
+        coverImage.onerror = () => {
+          coverImage.onerror = null;
+          coverImage.src = getCategoryPhoto(key, cat.items[0].name, 500) || '';
+        };
         card.onclick = () => openPrepScreen(key);
         grid.appendChild(card);
       }
