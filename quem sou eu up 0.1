@@ -531,6 +531,11 @@
       "Batata Frita": "photo-1573080496219-bb080dd4f877",
       "Chocolate": "photo-1548907040-4d42cfc7a6f5",
       "Pipoca": "photo-1578849278619-e4f3d5a3e5fa",
+      "Coxinha": "photo-1641848462432-22e177bf42d3",
+      "Pão de queijo": "photo-1559141680-d0bd7bc5af84",
+      "Brigadeiro": "photo-1765946024017-3995b2aa99eb",
+      "Lasanha": "photo-1709429790175-b02bb1b19207",
+      "Prato feito": "photo-1504674900247-0877df9cc836",
       "Flamingo": "photo-1642099665068-e32748b19c4c",
       "Canguru": "photo-1631698286218-8fb0c5b690c0",
       "Coala": "photo-1591083896596-6b9f15f05a71",
@@ -563,38 +568,32 @@
       "Aranha": "photo-1653494789617-267d2e0e4f78",
       "Camarão": "photo-1705917667452-edaab2dfc0ba",
       "Rinoceronte": "https://images.unsplash.com/photo-1624098826104-6c617638c794?auto=format&fit=crop&w=1200&q=85",
-      "Zebra": "https://images.unsplash.com/photo-1681893610339-c6abc4bb0589?auto=format&fit=crop&w=1200&q=85",
-      "Hipopótamo": "https://images.unsplash.com/photo-1730800993552-877fbb233498?auto=format&fit=crop&w=1200&q=85"
-    };
-
-    CATEGORIES.animais.items = CATEGORIES.animais.items.filter(item => REAL_IMAGES[item.name]);
-
-    const FOOD_IMAGE_TERMS = {
-      "Coxinha": "coxinha", "Pão de queijo": "pao-de-queijo", "Feijoada": "feijoada",
-      "Pastel": "brazilian-pastel", "Brigadeiro": "brigadeiro", "Beijinho": "coconut-dessert",
-      "Açaí na tigela": "acai-bowl", "Lasanha": "lasagna", "Macarrão": "pasta",
-      "Espaguete": "spaghetti", "Panqueca": "pancakes", "Waffle": "waffle",
-      "Crepe": "crepe", "Pão": "bread", "Queijo": "cheese", "Ovo frito": "fried-egg",
-      "Omelete": "omelette", "Arroz": "rice", "Feijão": "beans", "Churrasco": "barbecue",
-      "Frango assado": "roast-chicken", "Cachorro-quente": "hot-dog", "Sanduíche": "sandwich",
-      "Empada": "pie", "Esfiha": "sfiha", "Quibe": "kibbeh", "Pudim": "flan",
-      "Mousse": "chocolate-mousse", "Gelatina": "jelly-dessert", "Cupcake": "cupcake",
-      "Biscoito": "cookie", "Cookie": "cookie", "Torta de maçã": "apple-pie",
-      "Caldo verde": "green-soup", "Sopa": "soup", "Purê de batata": "mashed-potatoes",
-      "Milho cozido": "corn", "Cuscuz": "couscous", "Tapioca": "tapioca",
-      "Acarajé": "acaraje", "Moqueca": "moqueca", "Risoto": "risotto",
-      "Nhoque": "gnocchi", "Ravioli": "ravioli", "Lentilha": "lentils",
-      "Iogurte": "yogurt", "Panetone": "panettone", "Paçoca": "peanut-candy",
-      "Canjica": "sweet-corn-pudding", "Picolé": "popsicle"
+      "Zebra": "https://images.unsplash.com/photo-16818936    const FOOD_IMAGE_BACKUP = {
+      "Coxinha": "Coxinha", "Pão de queijo": "Pão de queijo", "Feijoada": "Prato feito",
+      "Pastel": "Coxinha", "Brigadeiro": "Brigadeiro", "Beijinho": "Brigadeiro",
+      "Açaí na tigela": "Salada", "Lasanha": "Lasanha", "Macarrão": "Lasanha",
+      "Espaguete": "Lasanha", "Panqueca": "Bolo", "Waffle": "Bolo",
+      "Crepe": "Bolo", "Pão": "Pão de queijo", "Queijo": "Pão de queijo",
+      "Ovo frito": "Prato feito", "Omelete": "Prato feito", "Arroz": "Prato feito",
+      "Feijão": "Prato feito", "Churrasco": "Hambúrguer", "Frango assado": "Hambúrguer",
+      "Cachorro-quente": "Hambúrguer", "Sanduíche": "Hambúrguer", "Empada": "Coxinha",
+      "Esfiha": "Coxinha", "Quibe": "Coxinha", "Pudim": "Bolo", "Mousse": "Brigadeiro",
+      "Gelatina": "Sorvete", "Cupcake": "Bolo", "Biscoito": "Donut", "Cookie": "Donut",
+      "Torta de maçã": "Bolo", "Caldo verde": "Prato feito", "Sopa": "Prato feito",
+      "Purê de batata": "Prato feito", "Milho cozido": "Prato feito", "Cuscuz": "Prato feito",
+      "Tapioca": "Pão de queijo", "Acarajé": "Coxinha", "Moqueca": "Sushi",
+      "Risoto": "Prato feito", "Nhoque": "Lasanha", "Ravioli": "Lasanha",
+      "Lentilha": "Prato feito", "Iogurte": "Sorvete", "Panetone": "Bolo",
+      "Paçoca": "Brigadeiro", "Canjica": "Sorvete", "Picolé": "Sorvete"
     };
 
     function getRealImage(name, width = 900) {
-      const source = REAL_IMAGES[name];
-      if (source) {
-        if (source.startsWith("http")) return source;
-        return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
-      }
-      const foodTerm = FOOD_IMAGE_TERMS[name];
+      const source = REAL_IMAGES[name] || REAL_IMAGES[FOOD_IMAGE_BACKUP[name]];
+      if (!source) return null;
+      if (source.startsWith("http")) return source;
+      return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
+    }
+foodTerm = FOOD_IMAGE_TERMS[name];
       if (foodTerm) {
         const lock = [...name].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7) || 1;
         return `https://loremflickr.com/${width}/900/${foodTerm}/all?lock=${lock}`;
