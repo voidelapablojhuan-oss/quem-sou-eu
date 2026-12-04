@@ -435,7 +435,10 @@
         name: "Reino Animal", icon: "🦁", items: [
           { name: "Cachorro", fallback: "🐶" }, { name: "Gato", fallback: "🐱" }, { name: "Leão", fallback: "🦁" },
           { name: "Elefante", fallback: "🐘" }, { name: "Girafa", fallback: "🦒" }, { name: "Macaco", fallback: "🐵" },
-          { name: "Pinguim", fallback: "🐧" }, { name: "Tubarão", fallback: "🦈" }, { name: "Águia", fallback: "🦅" }
+          { name: "Pinguim", fallback: "🐧" }, { name: "Tubarão", fallback: "🦈" }, { name: "Águia", fallback: "🦅" },
+          { name: "Raposa", fallback: "🦊" }, { name: "Panda", fallback: "🐼" }, { name: "Cavalo", fallback: "🐴" },
+          { name: "Golfinho", fallback: "🐬" }, { name: "Tigre", fallback: "🐯" }, { name: "Urso", fallback: "🐻" },
+          { name: "Coelho", fallback: "🐰" }
         ]
       },
       frutas: {
@@ -457,14 +460,28 @@
         ]
       },
       alimentos: {
-        name: "Comida e Delicias", icon: "🍕", items: [
+        name: "Comidas", icon: "🍕", items: [
           { name: "Pizza", fallback: "🍕" }, { name: "Hambúrguer", fallback: "🍔" }, { name: "Sushi", fallback: "🍣" },
-          { name: "Batata Frita", fallback: "🍟" }, { name: "Chocolate", fallback: "🍫" }, { name: "Pipoca", fallback: "🍿" }
+          { name: "Batata Frita", fallback: "🍟" }, { name: "Chocolate", fallback: "🍫" }, { name: "Pipoca", fallback: "🍿" },
+          { name: "Sorvete", fallback: "🍦" }, { name: "Bolo", fallback: "🎂" }, { name: "Taco", fallback: "🌮" },
+          { name: "Donut", fallback: "🍩" }, { name: "Salada", fallback: "🥗" }
         ]
       }
     };
 
     const REAL_IMAGES = {
+      "Salada": "https://cdn.pixabay.com/photo/2022/09/12/11/29/salad-7449211_1280.jpg",
+      "Donut": "https://cdn.pixabay.com/photo/2020/05/30/17/27/donut-5239688_1280.jpg",
+      "Taco": "https://cdn.pixabay.com/photo/2021/07/05/01/44/taco-6387934_1280.jpg",
+      "Bolo": "https://cdn.pixabay.com/photo/2021/11/02/07/20/cake-6762573_1280.jpg",
+      "Sorvete": "https://cdn.pixabay.com/photo/2016/03/23/15/00/ice-cream-1274894_1280.jpg",
+      "Coelho": "https://cdn.pixabay.com/photo/2018/09/10/23/33/rabbit-3668317_1280.jpg",
+      "Urso": "https://cdn.pixabay.com/photo/2022/07/23/16/38/bear-7340229_1280.jpg",
+      "Tigre": "https://cdn.pixabay.com/photo/2017/07/22/22/56/tiger-2530158_1280.jpg",
+      "Golfinho": "https://cdn.pixabay.com/photo/2016/10/14/08/54/dolphin-1739674_1280.jpg",
+      "Cavalo": "https://cdn.pixabay.com/photo/2025/02/25/14/27/horse-9430601_1280.jpg",
+      "Panda": "https://cdn.pixabay.com/photo/2023/03/15/15/30/panda-7854772_1280.jpg",
+      "Raposa": "https://cdn.pixabay.com/photo/2020/03/01/15/30/fox-4893199_1280.jpg",
       "Cachorro": "https://cdn.pixabay.com/photo/2025/06/20/10/47/dog-9670619_1280.jpg",
       "Gato": "https://cdn.pixabay.com/photo/2015/11/16/14/43/cat-1045782_1280.jpg",
       "Leão": "https://cdn.pixabay.com/photo/2016/09/09/20/01/lion-1657957_1280.jpg",
@@ -492,16 +509,19 @@
       "Natação": "photo-1530549387789-4c1017266635",
       "Voleibol": "photo-1612872087720-bb876e2e67d1",
       "Golfe": "photo-1535131749006-b7f58c9905c8",
-      "Pizza": "photo-1579751626657-72bc17010498",
-      "Hambúrguer": "photo-1568901346375-23c9450c58cd",
-      "Sushi": "photo-1579871494447-9811cf80d66c",
+      "Pizza": "https://cdn.pixabay.com/photo/2017/12/05/20/09/pizza-3000274_1280.jpg",
+      "Hambúrguer": "https://cdn.pixabay.com/photo/2024/11/05/10/00/hamburger-9175532_1280.jpg",
+      "Sushi": "https://cdn.pixabay.com/photo/2014/11/26/15/21/sushi-546311_1280.jpg",
       "Batata Frita": "photo-1573080496219-bb080dd4f877",
       "Chocolate": "photo-1548907040-4d42cfc7a6f5",
       "Pipoca": "photo-1578849278619-e4f3d5a3e5fa"
     };
 
-    function getRealImage(name) {
-      return REAL_IMAGES[name] || null;
+    function getRealImage(name, width = 900) {
+      const source = REAL_IMAGES[name];
+      if (!source) return null;
+      if (source.startsWith("http")) return source;
+      return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
     }
 
     let selectedCategoryKey = '';
