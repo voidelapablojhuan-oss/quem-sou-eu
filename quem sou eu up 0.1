@@ -530,8 +530,44 @@
       "Sushi": "https://cdn.pixabay.com/photo/2014/11/26/15/21/sushi-546311_1280.jpg",
       "Batata Frita": "photo-1573080496219-bb080dd4f877",
       "Chocolate": "photo-1548907040-4d42cfc7a6f5",
-      "Pipoca": "photo-1578849278619-e4f3d5a3e5fa"
+      "Pipoca": "photo-1578849278619-e4f3d5a3e5fa",
+      "Flamingo": "photo-1642099665068-e32748b19c4c",
+      "Canguru": "photo-1631698286218-8fb0c5b690c0",
+      "Coala": "photo-1591083896596-6b9f15f05a71",
+      "Coruja": "photo-1703925154747-875fae100c95",
+      "Crocodilo": "photo-1607080645941-6c5859a66faa",
+      "Tartaruga": "photo-1564652470354-84e08e1df118",
+      "Abelha": "photo-1547154649-7669c194d13a",
+      "Papagaio": "photo-1723634052856-1bc3bcf07559",
+      "Borboleta": "photo-1619500178606-f694532f7bf4",
+      "Esquilo": "photo-1616201423896-49c52c7ed4c3",
+      "Lobo": "photo-1728150135842-9ad116dc4151",
+      "Camelo": "photo-1684509842402-05193d33907d",
+      "Polvo": "photo-1628944681206-2ee8d63b0a6b",
+      "Foca": "photo-1682547091418-6a2daa884d6f",
+      "Lontra": "photo-1729432536229-c53a0cd131ba",
+      "Caranguejo": "photo-1734342547755-d5c346646a50",
+      "Lagosta": "photo-1707995546403-a8cb996e5932",
+      "Baleia": "photo-1698334846759-2cdc3352dd85",
+      "Castor": "photo-1711386150817-b95831b3ab4b",
+      "Morcego": "photo-1696236462218-3fc17512c5fe",
+      "Água-viva": "photo-1713129342016-964d23f2d55c",
+      "Ovelha": "photo-1683228081328-4eea21a25ca9",
+      "Porco": "photo-1681153573656-dde97fa28d71",
+      "Pavão": "photo-1525124353074-04c2b1a035a3",
+      "Vaca": "photo-1696818764301-071b883b1810",
+      "Cabra": "photo-1725198683550-b0622f656824",
+      "Galinha": "photo-1644217147354-17d6e38108c6",
+      "Lagarto": "photo-1737992204717-87666cea33e4",
+      "Sapo": "photo-1721719299087-6d440cda638a",
+      "Aranha": "photo-1653494789617-267d2e0e4f78",
+      "Camarão": "photo-1705917667452-edaab2dfc0ba",
+      "Rinoceronte": "https://images.unsplash.com/photo-1624098826104-6c617638c794?auto=format&fit=crop&w=1200&q=85",
+      "Zebra": "https://images.unsplash.com/photo-1681893610339-c6abc4bb0589?auto=format&fit=crop&w=1200&q=85",
+      "Hipopótamo": "https://images.unsplash.com/photo-1730800993552-877fbb233498?auto=format&fit=crop&w=1200&q=85"
     };
+
+    CATEGORIES.animais.items = CATEGORIES.animais.items.filter(item => REAL_IMAGES[item.name]);
 
     function getRealImage(name, width = 900) {
       const source = REAL_IMAGES[name];
