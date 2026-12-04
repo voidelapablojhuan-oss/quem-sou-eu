@@ -598,6 +598,25 @@
       }, 1000);
     }
 
+    const PNG_FLAG_SLUGS = {
+      br: "bandeira-do-brasil-png",
+      mx: "bandeira-do-mexico-png",
+      ar: "bandeira-da-argentina-com-sol-de-maio-png",
+      ma: "bandeira-de-marrocos-png",
+      cz: "bandeira-da-chequia-png",
+      hr: "bandeira-da-croacia-com-o-brasao-de-armas-png",
+      kr: "bandeira-da-coreia-do-sul-png",
+      ca: "bandeira-do-canada-com-folha-de-bordo-vermelha-png",
+      co: "bandeira-da-colombia-png",
+      us: "bandeira-dos-estados-unidos-da-america-png",
+      tr: "bandeira-da-turquia-png",
+      uy: "bandeira-do-uruguai-png",
+      fr: "bandeira-da-franca-em-png-png",
+      de: "bandeira-da-alemanha-png",
+      za: "bandeira-da-africa-do-sul-png",
+      ch: "bandeira-da-suica-png"
+    };
+
     function showNextCard() {
       if (currentIndex >= currentDeck.length) {
         currentDeck = [...currentDeck].sort(() => Math.random() - 0.5);
@@ -610,8 +629,11 @@
       flagContainer.replaceChildren();
 
       const isFlag = selectedCategoryKey === 'bandeiras' && obj.code;
+      const flagSlug = isFlag ? PNG_FLAG_SLUGS[obj.code] : null;
       const imageUrl = isFlag
-        ? `https://flagcdn.com/w320/${obj.code}.png`
+        ? flagSlug
+          ? `https://cdn.imagensempng.com.br/images/${flagSlug}/preview.webp`
+          : `https://flagcdn.com/w320/${obj.code}.png`
         : getRealImage(obj.name);
       if (!imageUrl) {
         const fallback = document.createElement('span');
@@ -626,6 +648,11 @@
       image.alt = obj.name;
       image.src = imageUrl;
       image.onerror = () => {
+        if (isFlag && flagSlug && !image.dataset.usedFlagCdn) {
+          image.dataset.usedFlagCdn = 'true';
+          image.src = `https://flagcdn.com/w320/${obj.code}.png`;
+          return;
+        }
         const fallback = document.createElement('span');
         fallback.className = 'image-fallback';
         fallback.textContent = obj.fallback;
