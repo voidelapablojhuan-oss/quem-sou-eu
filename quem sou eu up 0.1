@@ -569,11 +569,37 @@
 
     CATEGORIES.animais.items = CATEGORIES.animais.items.filter(item => REAL_IMAGES[item.name]);
 
+    const FOOD_IMAGE_TERMS = {
+      "Coxinha": "coxinha", "Pão de queijo": "pao-de-queijo", "Feijoada": "feijoada",
+      "Pastel": "brazilian-pastel", "Brigadeiro": "brigadeiro", "Beijinho": "coconut-dessert",
+      "Açaí na tigela": "acai-bowl", "Lasanha": "lasagna", "Macarrão": "pasta",
+      "Espaguete": "spaghetti", "Panqueca": "pancakes", "Waffle": "waffle",
+      "Crepe": "crepe", "Pão": "bread", "Queijo": "cheese", "Ovo frito": "fried-egg",
+      "Omelete": "omelette", "Arroz": "rice", "Feijão": "beans", "Churrasco": "barbecue",
+      "Frango assado": "roast-chicken", "Cachorro-quente": "hot-dog", "Sanduíche": "sandwich",
+      "Empada": "pie", "Esfiha": "sfiha", "Quibe": "kibbeh", "Pudim": "flan",
+      "Mousse": "chocolate-mousse", "Gelatina": "jelly-dessert", "Cupcake": "cupcake",
+      "Biscoito": "cookie", "Cookie": "cookie", "Torta de maçã": "apple-pie",
+      "Caldo verde": "green-soup", "Sopa": "soup", "Purê de batata": "mashed-potatoes",
+      "Milho cozido": "corn", "Cuscuz": "couscous", "Tapioca": "tapioca",
+      "Acarajé": "acaraje", "Moqueca": "moqueca", "Risoto": "risotto",
+      "Nhoque": "gnocchi", "Ravioli": "ravioli", "Lentilha": "lentils",
+      "Iogurte": "yogurt", "Panetone": "panettone", "Paçoca": "peanut-candy",
+      "Canjica": "sweet-corn-pudding", "Picolé": "popsicle"
+    };
+
     function getRealImage(name, width = 900) {
       const source = REAL_IMAGES[name];
-      if (!source) return null;
-      if (source.startsWith("http")) return source;
-      return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
+      if (source) {
+        if (source.startsWith("http")) return source;
+        return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
+      }
+      const foodTerm = FOOD_IMAGE_TERMS[name];
+      if (foodTerm) {
+        const lock = [...name].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7) || 1;
+        return `https://loremflickr.com/${width}/900/${foodTerm}/all?lock=${lock}`;
+      }
+      return null;
     }
 
     let selectedCategoryKey = '';
