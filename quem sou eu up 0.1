@@ -489,6 +489,9 @@
       "Bolo": "https://cdn.pixabay.com/photo/2021/11/02/07/20/cake-6762573_1280.jpg",
       "Sorvete": "https://cdn.pixabay.com/photo/2016/03/23/15/00/ice-cream-1274894_1280.jpg",
       "Coelho": "https://cdn.pixabay.com/photo/2018/09/10/23/33/rabbit-3668317_1280.jpg",
+      "Rinoceronte": "https://images.unsplash.com/photo-1624098826104-6c617638c794?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmhpbm9jZXJvc3xlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=1200",
+      "Zebra": "https://images.unsplash.com/photo-1681893610339-c6abc4bb0589?auto=format&blend=000000&blend-alpha=10&blend-mode=normal&blend-w=1&crop=faces%2Cedges&fit=crop&h=630&ixid=M3wxMjA3fDB8MXxhbGx8fHx8fHx8fHwxNzU2NjEwOTIwfA&ixlib=rb-4.1.0&mark=https%3A%2F%2Fimages.unsplash.com%2Fopengraph%2Flogo.png&mark-align=top%2Cleft&mark-pad=50&mark-w=64&q=60&w=1200",
+      "Hipopótamo": "https://images.unsplash.com/photo-1730800993552-877fbb233498?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=1200",
       "Urso": "https://cdn.pixabay.com/photo/2022/07/23/16/38/bear-7340229_1280.jpg",
       "Tigre": "https://cdn.pixabay.com/photo/2017/07/22/22/56/tiger-2530158_1280.jpg",
       "Golfinho": "https://cdn.pixabay.com/photo/2016/10/14/08/54/dolphin-1739674_1280.jpg",
@@ -530,29 +533,11 @@
       "Pipoca": "photo-1578849278619-e4f3d5a3e5fa"
     };
 
-    const CATEGORY_PHOTO_POOLS = {
-      animais: [5146792, 40016974, 28656564, 7710399, 16982647, 18800182],
-      frutas: [35138972, 3084068, 14397947, 27556847],
-      profissoes: [32115957, 7578811, 6749765, 5214965, 6749778],
-      esportes: [18457221, 30144519, 6501725, 18769460, 34984882, 32205615, 38402911],
-      alimentos: [7160695, 38979166, 36701449, 24866519, 31771054, 40708540]
-    };
-
-    function getCategoryPhoto(categoryKey, name, width = 1200) {
-      const pool = CATEGORY_PHOTO_POOLS[categoryKey];
-      if (!pool || !pool.length) return null;
-      const index = CATEGORIES[categoryKey].items.findIndex(item => item.name === name);
-      const photoId = pool[Math.max(index, 0) % pool.length];
-      return `https://images.pexels.com/photos/${photoId}/pexels-photo-${photoId}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
-    }
-
-    function getRealImage(name, width = 900, categoryKey = null) {
+    function getRealImage(name, width = 900) {
       const source = REAL_IMAGES[name];
-      if (source) {
-        if (source.startsWith("http")) return source;
-        return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
-      }
-      return categoryKey ? getCategoryPhoto(categoryKey, name, width) : null;
+      if (!source) return null;
+      if (source.startsWith("http")) return source;
+      return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
     }
 
     let selectedCategoryKey = '';
@@ -575,13 +560,10 @@
         let cat = CATEGORIES[key];
         let card = document.createElement('button');
         card.className = 'theme-card';
-        const cover = getRealImage(cat.items[0].name, 500, key) || getCategoryPhoto(key, cat.items[0].name, 500);
+        const cover = getRealImage(cat.items[0].name, 500);
         card.innerHTML = `<div class="theme-icon"><img src="${cover}" alt="" loading="lazy"></div><div class="theme-name">${cat.name}</div>`;
         const coverImage = card.querySelector('img');
-        coverImage.onerror = () => {
-          coverImage.onerror = null;
-          coverImage.src = getCategoryPhoto(key, cat.items[0].name, 500) || '';
-        };
+        coverImage.onerror = () => coverImage.remove();
         card.onclick = () => openPrepScreen(key);
         grid.appendChild(card);
       }
@@ -707,7 +689,7 @@
         ? flagSlug
           ? `https://cdn.imagensempng.com.br/images/${flagSlug}/preview.webp`
           : `https://flagcdn.com/w320/${obj.code}.png`
-        : getRealImage(obj.name, 1200, selectedCategoryKey);
+        : getRealImage(obj.name, 1200);
       if (!imageUrl) {
         const fallback = document.createElement('span');
         fallback.className = 'image-fallback';
@@ -719,21 +701,14 @@
       const image = document.createElement('img');
       image.className = isFlag ? 'game-flag' : 'game-photo';
       image.alt = obj.name;
-      const exactImageUrl = !isFlag ? getRealImage(obj.name) : null;
-      image.dataset.usedCategoryPhoto = !isFlag && exactImageUrl ? 'false' : 'true';
-      image.src = imageUrl;
+            image.src = imageUrl;
       image.onerror = () => {
         if (isFlag && flagSlug && !image.dataset.usedFlagCdn) {
           image.dataset.usedFlagCdn = 'true';
           image.src = `https://flagcdn.com/w320/${obj.code}.png`;
           return;
         }
-        if (!isFlag && image.dataset.usedCategoryPhoto !== 'true') {
-          image.dataset.usedCategoryPhoto = 'true';
-          image.src = getCategoryPhoto(selectedCategoryKey, obj.name, 1200);
-          return;
-        }
-        const fallback = document.createElement('span');
+                const fallback = document.createElement('span');
         fallback.className = 'image-fallback';
         fallback.textContent = obj.fallback;
         image.replaceWith(fallback);
