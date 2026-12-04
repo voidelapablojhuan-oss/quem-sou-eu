@@ -473,6 +473,15 @@
       }
     };
 
+    const EXTRA_ITEMS = {
+      animais: "Lobo|Zebra|Leopardo|Guepardo|Hipopótamo|Rinoceronte|Canguru|Coala|Coruja|Papagaio|Tartaruga|Crocodilo|Jacaré|Cobra|Lagarto|Sapo|Borboleta|Abelha|Formiga|Aranha|Escorpião|Polvo|Lula|Baleia|Orca|Foca|Lontra|Castor|Esquilo|Morcego|Porco|Vaca|Ovelha|Cabra|Galinha|Pato|Peru|Pavão|Flamingo|Cisne|Camelo|Lhama|Alpaca|Porco-espinho|Hamster|Rato|Cervo|Alce|Búfalo|Hiena|Suricato|Caranguejo|Lagosta|Camarão|Água-viva|Estrela-do-mar".split("|").map(name => ({ name, fallback: "🐾" })),
+      frutas: "Laranja|Limão|Pera|Pêssego|Ameixa|Cereja|Manga|Mamão|Kiwi|Maracujá|Coco|Goiaba|Acerola|Jabuticaba|Pitaya|Caqui|Figo|Romã|Melão|Amora|Framboesa|Mirtilo|Caju|Açaí|Pinha|Graviola|Tangerina|Mexerica|Nectarina|Damasco|Carambola|Cupuaçu|Seriguela|Tamarindo|Jaca|Pera-abacate|Lichia|Physalis|Cranberry|Toranja|Kumquat|Sapoti|Mangostão|Longan|Durian|Rambutan|Pitaia-amarela|Umbu|Buriti|Pequi".split("|").map(name => ({ name, fallback: "🍇" })),
+      profissoes: "Dentista|Enfermeiro|Veterinário|Engenheiro|Arquiteto|Advogado|Juiz|Cientista|Programador|Designer|Jornalista|Fotógrafo|Ator|Atriz|Cantor|Cantora|Músico|Pintor|Escritor|Piloto|Motorista|Mecânico|Eletricista|Carpinteiro|Pedreiro|Padeiro|Cozinheiro|Garçom|Agricultor|Jardineiro|Carteiro|Pescador|Biólogo|Astrônomo|Químico|Bombeira|Policial|Bailarino|Dançarina|Apresentador|Youtuber|Jogador de futebol|Treinador|Salva-vidas|Comissário de bordo|Bibliotecário|Cabeleireiro|Costureira|Tradutor|Bombeiro civil".split("|").map(name => ({ name, fallback: "👤" })),
+      esportes: "Corrida|Atletismo|Ciclismo|Boxe|Judô|Karatê|Taekwondo|Surfe|Skate|Escalada|Esqui|Snowboard|Patinação|Ginástica|Handebol|Beisebol|Softbol|Rúgbi|Críquete|Badminton|Hóquei|Hóquei no gelo|Polo aquático|Remo|Canoagem|Vela|Mergulho|Triatlo|Artes marciais|Luta livre|Luta olímpica|Arco e flecha|Tiro esportivo|Hipismo|Automobilismo|Kart|Motocross|Parkour|Dança esportiva|Futebol americano|Futebol de salão|Futevôlei|Peteca|Bocha|Boliche|Sinuca|Dardos|Pular corda|Levantamento de peso|Pentatlo".split("|").map(name => ({ name, fallback: "🏅" })),
+      alimentos: "Coxinha|Pão de queijo|Feijoada|Pastel|Brigadeiro|Beijinho|Açaí na tigela|Lasanha|Macarrão|Espaguete|Panqueca|Waffle|Crepe|Pão|Queijo|Ovo frito|Omelete|Arroz|Feijão|Churrasco|Frango assado|Cachorro-quente|Sanduíche|Empada|Esfiha|Quibe|Pudim|Mousse|Gelatina|Cupcake|Biscoito|Cookie|Torta de maçã|Caldo verde|Sopa|Purê de batata|Milho cozido|Cuscuz|Tapioca|Acarajé|Moqueca|Risoto|Nhoque|Ravioli|Lentilha|Iogurte|Panetone|Paçoca|Canjica|Picolé".split("|").map(name => ({ name, fallback: "🍽️" }))
+    };
+    Object.entries(EXTRA_ITEMS).forEach(([key, items]) => CATEGORIES[key].items.push(...items));
+
     const REAL_IMAGES = {
       "Salada": "https://cdn.pixabay.com/photo/2022/09/12/11/29/salad-7449211_1280.jpg",
       "Donut": "https://cdn.pixabay.com/photo/2020/05/30/17/27/donut-5239688_1280.jpg",
