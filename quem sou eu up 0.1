@@ -141,8 +141,27 @@
       background: #334155;
     }
     .theme-icon {
-      font-size: 2.8rem;
-      margin-bottom: 8px;
+      width: 100%;
+      height: 112px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0f172a;
+    }
+    .theme-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .game-image {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
     }
     .theme-name {
       font-size: 0.9rem;
@@ -443,6 +462,49 @@
       }
     };
 
+    const REAL_IMAGES = {
+      "Cachorro": "photo-1552053831-71594a27632d",
+      "Gato": "photo-1514888286974-6c03e2ca1dba",
+      "Leão": "photo-1546182990-dffeafbe841d",
+      "Elefante": "photo-1564760055775-d63b17a55c44",
+      "Girafa": "photo-1547721064-da6cfb341d50",
+      "Macaco": "photo-1540573133985-87b6da6d54a9",
+      "Pinguim": "photo-1551986782-d0169b3f8fa7",
+      "Tubarão": "photo-1568402103014-3275a9a6e9cf",
+      "Águia": "photo-1474511320723-9a56873867b5",
+      "Maçã": "photo-1560806887-1e4cd0b6cbd6",
+      "Banana": "photo-1571771894821-ce9b6c11b08e",
+      "Morango": "photo-1464965911861-746a04b4bca6",
+      "Melancia": "photo-1587049352846-4a222e784d38",
+      "Abacaxi": "photo-1550258987-190a2d41a8ba",
+      "Uva": "photo-1537640538966-79f369143f8f",
+      "Médico": "photo-1612349317150-e413f6a5b16d",
+      "Professor": "photo-1509062522246-3755977927d7",
+      "Bombeiro": "photo-1599708153386-13e9f8a9c70a",
+      "Policial": "photo-1519608487953-e999c86e7455",
+      "Astronauta": "photo-1446776811953-b23d57bd21aa",
+      "Chef": "photo-1577219491135-ce391730fb2c",
+      "Futebol": "photo-1579952363873-27f3bade9f55",
+      "Basquete": "photo-1546519638-68e109498ffc",
+      "Ténis": "photo-1595435934249-5df7ed86e1c0",
+      "Natação": "photo-1530549387789-4c1017266635",
+      "Voleibol": "photo-1612872087720-bb876e2e67d1",
+      "Golfe": "photo-1535131749006-b7f58c9905c8",
+      "Pizza": "photo-1579751626657-72bc17010498",
+      "Hambúrguer": "photo-1568901346375-23c9450c58cd",
+      "Sushi": "photo-1579871494447-9811cf80d66c",
+      "Batata Frita": "photo-1573080496219-bb080dd4f877",
+      "Chocolate": "photo-1548907040-4d42cfc7a6f5",
+      "Pipoca": "photo-1578849278619-e4f3d5a3e5fa"
+    };
+
+    function getRealImage(name, width = 900) {
+      const photoId = REAL_IMAGES[name];
+      return photoId
+        ? `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`
+        : null;
+    }
+
     let selectedCategoryKey = '';
     let selectedTime = 60;
     let numPlayers = 1;
@@ -463,7 +525,8 @@
         let cat = CATEGORIES[key];
         let card = document.createElement('button');
         card.className = 'theme-card';
-        card.innerHTML = `<div class="theme-icon">${cat.icon}</div><div class="theme-name">${cat.name}</div>`;
+        const cover = getRealImage(cat.items[0].name, 500);
+        card.innerHTML = `<div class="theme-icon"><img src="${cover}" alt="" loading="lazy"></div><div class="theme-name">${cat.name}</div>`;
         card.onclick = () => openPrepScreen(key);
         grid.appendChild(card);
       }
@@ -528,7 +591,12 @@
       if (selectedCategoryKey === 'bandeiras' && obj.code) {
         flagContainer.innerHTML = `<img src="https://flagcdn.com/w300/${obj.code}.png" alt="${obj.name}" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.onerror=null; this.parentNode.innerHTML='<span style=\\'font-size:5rem;\\'>${obj.fallback}</span>';">`;
       } else {
-        flagContainer.innerHTML = `<span style="font-size: 5.5rem;">${obj.fallback}</span>`;
+        const imageUrl = getRealImage(obj.name);
+        if (imageUrl) {
+          flagContainer.innerHTML = `<img class="game-image" src="${imageUrl}" alt="${obj.name}" onerror="this.onerror=null;this.parentNode.innerHTML='<span style=\\'font-size:5.5rem;\\'>${obj.fallback}</span>';">`;
+        } else {
+          flagContainer.innerHTML = `<span style="font-size: 5.5rem;">${obj.fallback}</span>`;
+        }
       }
     }
 
