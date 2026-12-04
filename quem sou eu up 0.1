@@ -530,11 +530,29 @@
       "Pipoca": "photo-1578849278619-e4f3d5a3e5fa"
     };
 
-    function getRealImage(name, width = 900) {
+    const CATEGORY_PHOTO_POOLS = {
+      animais: [5146792, 40016974, 28656564, 7710399, 16982647, 18800182],
+      frutas: [35138972, 3084068, 14397947, 27556847],
+      profissoes: [32115957, 7578811, 6749765, 5214965, 6749778],
+      esportes: [18457221, 30144519, 6501725, 18769460, 34984882, 32205615, 38402911],
+      alimentos: [7160695, 38979166, 36701449, 24866519, 31771054, 40708540]
+    };
+
+    function getCategoryPhoto(categoryKey, name, width = 1200) {
+      const pool = CATEGORY_PHOTO_POOLS[categoryKey];
+      if (!pool || !pool.length) return null;
+      const index = CATEGORIES[categoryKey].items.findIndex(item => item.name === name);
+      const photoId = pool[Math.max(index, 0) % pool.length];
+      return `https://images.pexels.com/photos/${photoId}/pexels-photo-${photoId}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+    }
+
+    function getRealImage(name, width = 900, categoryKey = null) {
       const source = REAL_IMAGES[name];
-      if (!source) return null;
-      if (source.startsWith("http")) return source;
-      return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
+      if (source) {
+        if (source.startsWith("http")) return source;
+        return `https://images.unsplash.com/${source}?auto=format&fit=crop&w=${width}&q=85`;
+      }
+      return categoryKey ? getCategoryPhoto(categoryKey, name, width) : null;
     }
 
     let selectedCategoryKey = '';
@@ -557,7 +575,7 @@
         let cat = CATEGORIES[key];
         let card = document.createElement('button');
         card.className = 'theme-card';
-        const cover = getRealImage(cat.items[0].name, 500);
+        const cover = getRealImage(cat.items[0].name, 500, key) || getCategoryPhoto(key, cat.items[0].name, 500);
         card.innerHTML = `<div class="theme-icon"><img src="${cover}" alt="" loading="lazy"></div><div class="theme-name">${cat.name}</div>`;
         card.onclick = () => openPrepScreen(key);
         grid.appendChild(card);
@@ -684,7 +702,7 @@
         ? flagSlug
           ? `https://cdn.imagensempng.com.br/images/${flagSlug}/preview.webp`
           : `https://flagcdn.com/w320/${obj.code}.png`
-        : getRealImage(obj.name);
+        : getRealImage(obj.name, 1200, selectedCategoryKey);
       if (!imageUrl) {
         const fallback = document.createElement('span');
         fallback.className = 'image-fallback';
@@ -696,11 +714,18 @@
       const image = document.createElement('img');
       image.className = isFlag ? 'game-flag' : 'game-photo';
       image.alt = obj.name;
+      const exactImageUrl = !isFlag ? getRealImage(obj.name) : null;
+      image.dataset.usedCategoryPhoto = !isFlag && exactImageUrl ? 'false' : 'true';
       image.src = imageUrl;
       image.onerror = () => {
         if (isFlag && flagSlug && !image.dataset.usedFlagCdn) {
           image.dataset.usedFlagCdn = 'true';
           image.src = `https://flagcdn.com/w320/${obj.code}.png`;
+          return;
+        }
+        if (!isFlag && image.dataset.usedCategoryPhoto !== 'true') {
+          image.dataset.usedCategoryPhoto = 'true';
+          image.src = getCategoryPhoto(selectedCategoryKey, obj.name, 1200);
           return;
         }
         const fallback = document.createElement('span');
