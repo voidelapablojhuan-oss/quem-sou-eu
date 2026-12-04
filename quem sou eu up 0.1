@@ -465,15 +465,15 @@
     };
 
     const REAL_IMAGES = {
-      "Cachorro": "photo-1552053831-71594a27632d",
-      "Gato": "photo-1514888286974-6c03e2ca1dba",
-      "Leão": "photo-1546182990-dffeafbe841d",
-      "Elefante": "photo-1564760055775-d63b17a55c44",
-      "Girafa": "photo-1547721064-da6cfb341d50",
-      "Macaco": "photo-1540573133985-87b6da6d54a9",
-      "Pinguim": "photo-1551986782-d0169b3f8fa7",
-      "Tubarão": "photo-1568402103014-3275a9a6e9cf",
-      "Águia": "photo-1474511320723-9a56873867b5",
+      "Cachorro": "https://cdn.pixabay.com/photo/2025/06/20/10/47/dog-9670619_1280.jpg",
+      "Gato": "https://cdn.pixabay.com/photo/2015/11/16/14/43/cat-1045782_1280.jpg",
+      "Leão": "https://cdn.pixabay.com/photo/2016/09/09/20/01/lion-1657957_1280.jpg",
+      "Elefante": "https://cdn.pixabay.com/photo/2025/12/12/13/57/elephant-10010549_1280.jpg",
+      "Girafa": "https://cdn.pixabay.com/photo/2023/12/07/10/59/giraffe-8435321_1280.jpg",
+      "Macaco": "https://cdn.pixabay.com/photo/2018/09/25/21/32/monkey-3703230_1280.jpg",
+      "Pinguim": "https://cdn.pixabay.com/photo/2025/11/07/07/44/07-44-24-809_1280.jpg",
+      "Tubarão": "https://cdn.pixabay.com/photo/2021/03/24/19/07/shark-6121087_1280.jpg",
+      "Águia": "https://cdn.pixabay.com/photo/2016/02/06/11/18/adler-1182787_1280.jpg",
       "Maçã": "photo-1560806887-1e4cd0b6cbd6",
       "Banana": "photo-1571771894821-ce9b6c11b08e",
       "Morango": "photo-1464965911861-746a04b4bca6",
@@ -500,11 +500,8 @@
       "Pipoca": "photo-1578849278619-e4f3d5a3e5fa"
     };
 
-    function getRealImage(name, width = 900) {
-      const photoId = REAL_IMAGES[name];
-      return photoId
-        ? `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`
-        : null;
+    function getRealImage(name) {
+      return REAL_IMAGES[name] || null;
     }
 
     let selectedCategoryKey = '';
